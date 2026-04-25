@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  ubuntu1:
+    build: .
+    container_name: ubuntu1
+    hostname: ubuntu1
+    networks:
+      - ansible-net
+    ports:
+      - "2221:22"
+
+  ubuntu2:
+    build: .
+    container_name: ubuntu2
+    hostname: ubuntu2
+    networks:
+      - ansible-net
+    ports:
+      - "2222:22"
+
+  ubuntu3:
+    build: .
+    container_name: ubuntu3
+    hostname: ubuntu3
+    networks:
+      - ansible-net
+    ports:
+      - "2223:22"
+
+  ubuntu4:
+    build: .
+    container_name: ubuntu4
+    hostname: ubuntu4
+    networks:
+      - ansible-net
+    ports:
+      - "2224:22"
+
+  ubuntu5:
+    build: .
+    container_name: ubuntu5
+    hostname: ubuntu5
+    networks:
+      - ansible-net
+    ports:
+      - "2225:22"
+
+networks:
+  ansible-net:
+    driver: bridge

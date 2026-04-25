@@ -1,0 +1,68 @@
+---
+- name: Automatizar configuracion en servidores Ubuntu
+  hosts: servidores
+  become: yes
+  gather_facts: yes
+
+  tasks:
+    # 1. Actualizar paquetes del sistema
+    - name: Actualizar cache de APT
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Actualizar todos los paquetes
+      apt:
+        upgrade: dist
+        autoremove: yes
+        autoclean: yes
+
+    # 2. Crear usuario itla
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+        shell: /bin/bash
+        create_home: yes
+
+    # 3. Crear carpeta app en el home del usuario itla
+    - name: Crear directorio /home/itla/app
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: '0755'
+
+    # 4. Crear archivo hola.txt dentro de app
+    - name: Crear archivo hola.txt
+      copy:
+        content: |
+          Hola desde Ansible!
+          Servidor: {{ ansible_hostname }}
+          Fecha: {{ ansible_date_time.date }}
+          Hora: {{ ansible_date_time.time }}
+        dest: /home/itla/app/hola.txt
+        owner: itla
+        group: itla
+        mode: '0644'
+
+    # 5. Instalar cowsay y htop
+    - name: Instalar paquetes cowsay y htop
+      apt:
+        name:
+          - cowsay
+          - htop
+        state: present
+        update_cache: yes
+
+       # Tarea adicional: Mostrar información del servidor (versión corregida)
+    - name: Mostrar información del servidor
+      debug:
+        msg: |
+          ===================================
+          Servidor: {{ ansible_hostname }}
+          SO: {{ ansible_distribution }} {{ ansible_distribution_version }}
+          Memoria total: {{ ansible_memtotal_mb }} MB
+          Procesadores: {{ ansible_processor_cores }}
+          ===================================
